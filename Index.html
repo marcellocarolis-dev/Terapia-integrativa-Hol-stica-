@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terapias Holísticas Integrativas • Marcello Carolis</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+  background-color: #f9f9f9;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Chuva dourada discreta sobre o site */
+.light-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+.light {
+  position: absolute;
+  background: rgba(255, 215, 0, 0.35);
+  box-shadow: 0 0 4px rgba(255, 215, 0, 0.25);
+  animation: fall linear infinite;
+  border-radius: 50%;
+}
+@keyframes fall {
+  0% { transform: translateY(-10px); opacity: 0; }
+  30% { opacity: 0.5; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #70d47c, #3f9157);
+  color: white;
+  text-align: center;
+  padding: 40px 10px;
+  position: relative;
+  z-index: 1;
+}
+header img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: white;
+  margin-bottom: 10px;
+}
+header h1 { margin: 0; font-size: 2em; font-weight: 600; }
+header p { font-size: 1.1em; }
+.lang-switch {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: white;
+  color: #3f9157;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 2;
+}
+
+/* Sections */
+section {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1;
+}
+h2 { margin-bottom: 20px; padding-left: 10px; border-left: 5px solid #3f9157; color: #3f9157; }
+
+/* Cards das terapias */
+.therapy-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.therapy-card {
+  color: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+.therapy-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.6s ease;
+}
+.therapy-card:hover::before {
+  transform: rotate(45deg) scale(1);
+}
+.therapy-card:hover { transform: translateY(-5px); box-shadow: 0 6px 14px rgba(0,0,0,0.3); }
+.therapy-card h3 { margin-top: 0; font-size: 1.3em; }
+
+/* Diferentes cores para cada terapia */
+.card-reiki { background: linear-gradient(135deg, #a3d28d, #70d47c); }
+.card-barras { background: linear-gradient(135deg, #f7a995, #f06c4f); }
+.card-orixa { background: linear-gradient(135deg, #7fc3f7, #1976d2); }
+.card-apometria { background: linear-gradient(135deg, #fddc70, #f5a623); }
+
+/* Cards de sessões em tons de verde */
+.session-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.session-card {
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  min-width: 180px;
+  text-align: center;
+  font-weight: bold;
+  transition: all 0.3s ease, filter 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.session-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.6s ease;
+}
+.session-card:hover::before { transform: rotate(45deg) scale(1); }
+.session-card:hover { transform: translateY(-5px); box-shadow: 0 6px 14px rgba(0,0,0,0.3); }
+
+#session1 { background: linear-gradient(135deg, #70d47c, #4b8a56); }
+#session3 { background: linear-gradient(135deg, #5fb86f, #3f7a4b); }
+#session5 { background: linear-gradient(135deg, #48a67b, #2e7043); }
+
+.session-card p { margin: 5px 0; font-size: 1.1em; font-weight: 600; }
+
+/* Experiência */
+.experience {
+  background: linear-gradient(135deg, #d4f0c1, #a3d28d);
+  color: #2e5b3f;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+/* Contato / agendamento */
+.contact {
+  text-align: center;
+  background: linear-gradient(135deg, #c1f0d4, #70d47c);
+  padding: 30px;
+  border-radius: 12px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.contact a {
+  display: inline-block;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  padding: 16px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  position: relative;
+  overflow: hidden;
+}
+.contact a::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: rgba(255,255,255,0.2);
+  transform: skewX(-20deg);
+  transition: 0.5s;
+}
+.contact a:hover::after { left: 125%; }
+.contact a:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.35); transform: translateY(-2px); }
+
+footer { text-align: center; padding: 20px; color: #666; font-size: 0.9em; }
+
+ul.articles li { margin-bottom: 12px; line-height: 1.5; }
+ul.articles a { color: #3f9157; text-decoration: none; font-weight: 500; }
+ul.articles a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="light-rain" id="lightRain"></div>
+
+<header>
+  <img src="https://cdn-icons-png.flaticon.com/512/4370/4370828.png" alt="Logo MC Meditação">
+  <button class="lang-switch" onclick="switchLang()">EN</button>
+  <h1 id="title">Terapias Holísticas Integrativas</h1>
+  <p id="subtitle">Reiki • Barras de Access • Orixá Reiki • Apometria Quântica</p>
+</header>
+
+<section>
+  <h2 id="about-title">Sobre Marcello</h2>
+  <p id="about-text">
+    Sou terapeuta integrador e facilitador de técnicas energéticas que promovem o equilíbrio físico, emocional e espiritual. 
+    Meu trabalho é guiado por uma abordagem humanizada, unindo sabedoria ancestral e ciência moderna.
+  </p>
+</section>
+
+<section>
+  <h2 id="therapies-title">Terapias</h2>
+  <div class="therapy-list">
+    <div class="therapy-card card-reiki">
+      <h3 id="therapy1-title">Reiki</h3>
+      <p id="therapy1-text">Canalização de energia vital universal para promover equilíbrio, alívio de dores e bem-estar.</p>
+    </div>
+    <div class="therapy-card card-barras">
+      <h3 id="therapy2-title">Barras de Access</h3>
+      <p id="therapy2-text">Liberação de bloqueios mentais e padrões limitantes por meio de pontos energéticos na cabeça.</p>
+    </div>
+    <div class="therapy-card card-orixa">
+      <h3 id="therapy3-title">Orixá Reiki</h3>
+      <p id="therapy3-text">Integração da energia dos Orixás com a vibração do Reiki para reequilíbrio energético profundo.</p>
+    </div>
+    <div class="therapy-card card-apometria">
+      <h3 id="therapy4-title">Apometria Quântica</h3>
+      <p id="therapy4-text">Técnica de reconexão multidimensional e limpeza energética baseada na expansão da consciência.</p>
+    </div>
+  </div>
+</section>
+
+<section class="experience">
+  <h2 id="experience-title">Experiência</h2>
+  <p id="experience-text">Possuo quase 15 anos de experiência em trabalhos voluntários aplicando estas terapias, levando equilíbrio e bem-estar a comunidades, hospitais e grupos de apoio.</p>
+</section>
+
+<section>
+  <h2 id="articles-title">Últimos Artigos Científicos</h2>
+  <ul class="articles" id="articles-list">
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/30724715/" target="_blank">Efeitos do Reiki em pacientes com ansiedade e dor crônica — PubMed</a></li>
+    <li><a href="https://www.sciencedirect.com/science/article/pii/S1744388118304830" target="_blank">Impacto de terapias energéticas no equilíbrio emocional — ScienceDirect</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5871310/" target="_blank">Mind-body therapies for stress reduction — NIH/NLM</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/33456321/" target="_blank">Reiki e bem-estar psicológico — PubMed</a></li>
+    <li><a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2021.628528/full" target="_blank">Efeitos de terapias energéticas no estresse — Frontiers</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="sessions-title">Pacotes de Sessões</h2>
+  <div class="session-list">
+    <div class="session-card" id="session1"><p>1 sessão • Presencial</p><p>AUD 45</p></div>
+    <div class="session-card" id="session3"><p>3 sessões • Presencial</p><p>AUD 116 – Melhor Custo-Benefício</p></div>
+    <div class="session-card" id="session5"><p>5 sessões • Presencial</p><p>AUD 180</p></div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2 id="contact-title">Agende sua Sessão</h2>
+  <p id="contact-text">Sessões de 1h • AUD 45<br>Presencial (Gold Coast)</p>
+  <a href="https://wa.me/5521996108422?text=Olá%20Marcello!%20Gostaria%20de%20agendar%20uma%20sessão%20de%20terapia." target="_blank" id="contact-button">Agendar pelo WhatsApp</a>
+</section>
+
+<footer>
+  © 2025 Marcello Carolis • Terapias Holísticas Integrativas
+</footer>
+
+<script>
+// Tradução PT/EN incluindo pacotes de sessões e WhatsApp
+let lang = 'pt';
+const translations = {
+  pt: {
+    title: "Terapias Holísticas Integrativas",
+    subtitle: "Reiki • Barras de Access • Orixá Reiki • Apometria Quântica",
+    aboutTitle: "Sobre Marcello",
+    aboutText: "Sou terapeuta integrador e facilitador de técnicas energéticas que promovem o equilíbrio físico, emocional e espiritual. Meu trabalho é guiado por uma abordagem humanizada, unindo sabedoria ancestral e ciência moderna.",
+    therapiesTitle: "Terapias",
+    therapy1Title: "Reiki",
+    therapy1Text: "Canalização de energia vital universal para promover equilíbrio, alívio de dores e bem-estar.",
+    therapy2Title: "Barras de Access",
+    therapy2Text: "Liberação de bloqueios mentais e padrões limitantes por meio de pontos energéticos na cabeça.",
+    therapy3Title: "Orixá Reiki",
+    therapy3Text: "Integração da energia dos Orixás com a vibração do Reiki para reequilíbrio energético profundo.",
+    therapy4Title: "Apometria Quântica",
+    therapy4Text: "Técnica de reconexão multidimensional e limpeza energética baseada na expansão da consciência.",
+    experienceTitle: "Experiência",
+    experienceText: "Possuo quase 15 anos de experiência em trabalhos voluntários aplicando estas terapias, levando equilíbrio e bem-estar a comunidades, hospitais e grupos de apoio.",
+    sessionsTitle: "Pacotes de Sessões",
+    sessionCards: [
+      { id: "session1", text: "1 sessão • Presencial\nAUD 45" },
+      { id: "session3", text: "3 sessões • Presencial\nAUD 116 – Melhor Custo-Benefício" },
+      { id: "session5", text: "5 sessões • Presencial\nAUD 180" }
+    ],
+    articlesTitle: "Últimos Artigos Científicos",
+    articlesLinks: [
+      { text: "Efeitos do Reiki em pacientes com ansiedade e dor crônica — PubMed", href: "https://pubmed.ncbi.nlm.nih.gov/30724715/" },
+      { text: "Impacto de terapias energéticas no equilíbrio emocional — ScienceDirect", href: "https://www.sciencedirect.com/science/article/pii/S1744388118304830" },
+      { text: "Mind-body therapies for stress reduction — NIH/NLM", href: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5871310/" },
+      { text: "Reiki e bem-estar psicológico — PubMed", href: "https://pubmed.ncbi.nlm.nih.gov/33456321/" },
+      { text: "Efeitos de terapias energéticas no estresse — Frontiers", href: "https://www.frontiersin.org/articles/10.3389/fpsyg.2021.628528/full" }
+    ],
+    contactTitle: "Agende sua Sessão",
+    contactText: "Sessões de 1h • AUD 45<br>Presencial (Gold Coast)",
+    contactButton: "Agendar pelo WhatsApp",
+    contactLink: "https://wa.me/5521996108422?text=Olá%20Marcello!%20Gostaria%20de%20agendar%20uma%20sessão%20de%20terapia."
+  },
+  en: {
+    title: "Integrative Holistic Therapies",
+    subtitle: "Reiki • Access Bars • Orixá Reiki • Quantum Apometry",
+    aboutTitle: "About Marcello",
+    aboutText: "I am an integrative therapist and facilitator of energy techniques that promote physical, emotional, and spiritual balance. My work is guided by a humanized approach, combining ancient wisdom and modern science.",
+    therapiesTitle: "Therapies",
+    therapy1Title: "Reiki",
+    therapy1Text: "Universal life energy channeling to promote balance, pain relief, and well-being.",
+    therapy2Title: "Access Bars",
+    therapy2Text: "Releasing mental blocks and limiting patterns through energy points on the head.",
+    therapy3Title: "Orixá Reiki",
+    therapy3Text: "Integration of Orixás energy with Reiki vibration for deep energetic rebalancing.",
+    therapy4Title: "Quantum Apometry",
+    therapy4Text: "Technique for multidimensional reconnection and energetic cleansing based on consciousness expansion.",
+    experienceTitle: "Experience",
+    experienceText: "I have almost 15 years of experience in volunteer work applying these therapies, bringing balance and well-being to communities, hospitals, and support groups.",
+    sessionsTitle: "Session Packages",
+    sessionCards: [
+      { id: "session1", text: "1 session • In-person\nAUD 45" },
+      { id: "session3", text: "3 sessions • In-person\nAUD 116 – Best Value" },
+      { id: "session5", text: "5 sessions • In-person\nAUD 180" }
+    ],
+    articlesTitle: "Latest Scientific Articles",
+    articlesLinks: [
+      { text: "Effects of Reiki on patients with anxiety and chronic pain — PubMed", href: "https://pubmed.ncbi.nlm.nih.gov/30724715/" },
+      { text: "Impact of energy therapies on emotional balance — ScienceDirect", href: "https://www.sciencedirect.com/science/article/pii/S1744388118304830" },
+      { text: "Mind-body therapies for stress reduction — NIH/NLM", href: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5871310/" },
+      { text: "Reiki and psychological well-being — PubMed", href: "https://pubmed.ncbi.nlm.nih.gov/33456321/" },
+      { text: "Effects of energy therapies on stress — Frontiers", href: "https://www.frontiersin.org/articles/10.3389/fpsyg.2021.628528/full" }
+    ],
+    contactTitle: "Schedule Your Session",
+    contactText: "1-hour sessions • AUD 45<br>In-person (Gold Coast)",
+    contactButton: "Book via WhatsApp",
+    contactLink: "https://wa.me/5521996108422?text=Hello%20Marcello!%20I%20would%20like%20to%20schedule%20a%20therapy%20session."
+  }
+};
+
+function switchLang() {
+  lang = lang === 'pt' ? 'en' : 'pt';
+  document.querySelector('.lang-switch').textContent = lang === 'pt' ? 'EN' : 'PT';
+
+  document.getElementById('title').textContent = translations[lang].title;
+  document.getElementById('subtitle').textContent = translations[lang].subtitle;
+  document.getElementById('about-title').textContent = translations[lang].aboutTitle;
+  document.getElementById('about-text').textContent = translations[lang].aboutText;
+  document.getElementById('therapies-title').textContent = translations[lang].therapiesTitle;
+  document.getElementById('therapy1-title').textContent = translations[lang].therapy1Title;
+  document.getElementById('therapy1-text').textContent = translations[lang].therapy1Text;
+  document.getElementById('therapy2-title').textContent = translations[lang].therapy2Title;
+  document.getElementById('therapy2-text').textContent = translations[lang].therapy2Text;
+  document.getElementById('therapy3-title').textContent = translations[lang].therapy3Title;
+  document.getElementById('therapy3-text').textContent = translations[lang].therapy3Text;
+  document.getElementById('therapy4-title').textContent = translations[lang].therapy4Title;
+  document.getElementById('therapy4-text').textContent = translations[lang].therapy4Text;
+  document.getElementById('experience-title').textContent = translations[lang].experienceTitle;
+  document.getElementById('experience-text').textContent = translations[lang].experienceText;
+  document.getElementById('sessions-title').textContent = translations[lang].sessionsTitle;
+
+  // Atualiza os cards de sessões
+  translations[lang].sessionCards.forEach(card => {
+    const el = document.getElementById(card.id);
+    el.innerHTML = card.text.replace(/\n/g, "<br>");
+  });
+
+  document.getElementById('articles-title').textContent = translations[lang].articlesTitle;
+  const articlesList = document.getElementById('articles-list');
+  articlesList.innerHTML = '';
+  translations[lang].articlesLinks.forEach(article => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = article.href;
+    a.target = "_blank";
+    a.textContent = article.text;
+    li.appendChild(a);
+    articlesList.appendChild(li);
+  });
+
+  document.getElementById('contact-title').textContent = translations[lang].contactTitle;
+  document.getElementById('contact-text').innerHTML = translations[lang].contactText;
+  const contactBtn = document.getElementById('contact-button');
+  contactBtn.textContent = translations[lang].contactButton;
+  contactBtn.href = translations[lang].contactLink;
+}
+
+// Chuva dourada
+const lightRainContainer = document.getElementById('lightRain');
+for (let i = 0; i < 80; i++) {
+  const light = document.createElement('div');
+  light.className = 'light';
+  light.style.width = light.style.height = (Math.random() * 3 + 1) + 'px';
+  light.style.left = Math.random() * 100 + '%';
+  light.style.animationDuration = (Math.random() * 5 + 5) + 's';
+  light.style.animationDelay = Math.random() * 5 + 's';
+  lightRainContainer.appendChild(light);
+}
+</script>
+
+</body>
+</html>
